@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Render a mouse model</title>
+<!-- Developer tool: draws models/<?m>.js for tools/render.mjs. See docs/DEVICES.md. -->
+<body style="margin:0;background:#022b2b"><div id="h" style="width:900px;height:640px"></div>
+<script type="module">
+import { createModel } from '../src/model3d.js';
+const name = new URLSearchParams(location.search).get('m'), shape = (await import(`../src/models/${name}.js`)).default, zones = Object.keys(shape.zones);
+if (!zones.includes('wheel')) zones.splice(2, 0, 'wheel');
+const buttons = zones.map((zone, index) => ({ index, zone, id: name === 'g600' ? `G${zone === 'wheel' ? 3 : Number(zone.slice(1)) + 1}` : `G${index + 1}`, name: zone }));
+window.zones = zones; window.model = createModel(document.getElementById('h'), { model: shape, buttons, onSelect() {} });
+window.data = { buttons: buttons.map(b => ({ id: b.id, name: b.name, text: b.zone, dirty: false })), sel: -1, led: '#3d9cff', effect: 0, duration: 4 }; model.update(data); window.ready = true;
+</script>

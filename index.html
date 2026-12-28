@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' ws://127.0.0.1:* https://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Edit the onboard profiles of Logitech G mice in your browser.">
+<title>Logitech G Onboard Editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='1' width='10' height='14' rx='5' fill='%233d9cff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span id="deviceName">Logitech G</span> Onboard Editor</h1>
+  <p id="conn" role="status">Not connected</p>
+</header>
+<div id="notice" role="alert" hidden><p></p><button id="noticeAct" hidden></button><button id="noticeX">Dismiss</button></div>
+
+<main id="load" hidden>
+  <img id="loadPic" src="img/g600-home.webp" alt="" width="1100" height="760">
+  <div class="panel">
+    <h2 id="loadTitle">Loading your mouse</h2>
+    <div id="loadBar" role="progressbar" aria-labelledby="loadTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <p id="loadStep" role="status"></p>
+    <ol id="loadList"></ol>
+    <p id="loadSlow" hidden>This is taking longer than usual. Close other mouse software, then unplug the mouse and plug it back in.</p>
+  </div>
+</main>
+
+<main id="start">
+  <img id="startPic" src="img/g600-home.webp" alt="" width="1100" height="760">
+  <div class="intro">
+  <h2>Program your Logitech G mouse from your browser</h2>
+  <p>Changes are stored in the mouse itself, so they work on any computer. Nothing is sent over the internet.</p>
+  <div class="row"><button class="primary" id="connect">Connect mouse</button></div>
+  <div class="row try"><label for="pick">Or try it with a pretend mouse:</label><select id="pick"></select><button id="demo">Try it</button></div>
+  <p id="unsupported" hidden>This browser can’t talk to USB mice. Open this page in Chrome, Edge, Firefox or another Chromium browser on a computer.</p>
+  <div id="firefox" hidden>
+    <h3>Firefox needs an add-on and a helper program</h3>
+    <p>Firefox can’t reach USB mice by itself. A third-party project adds this. If you’d rather not install anything, use Chrome, Edge or another Chromium browser.</p>
+    <ol>
+      <li>Install the <a href="https://addons.mozilla.org/en-US/firefox/addon/webhid/" target="_blank" rel="noopener noreferrer">WebHID add-on</a>. It asks for access to every site you visit.</li>
+      <li>Install its helper program by following the <a href="https://github.com/OpenPolyfill/WebHID/blob/main/docs/INSTALLATION.md" target="_blank" rel="noopener noreferrer">setup steps for your system</a>.</li>
+      <li>Reload this page and choose Connect mouse. If Firefox asks about devices on your local network, allow it.</li>
+    </ol>
+    <button id="reload">Reload page</button>
+  </div>
+  <details><summary>Mouse not listed, or it won’t open on Linux?</summary>
+    <p>Close Piper and other mouse software first. Linux also needs permission to reach the mouse. Create <code>/etc/udev/rules.d/70-logitech-g.rules</code> containing:</p>
+    <pre id="udev"></pre>
+    <p>Then unplug the mouse and plug it back in.</p></details>
+  </div>
+</main>
+
+<main id="editor" hidden>
+  <div id="notes"></div>
+  <details id="about" hidden><summary>About support for this mouse</summary><ul id="aboutList"></ul></details>
+  <div class="work">
+    <section class="stage" aria-label="Mouse">
+      <div class="head"><h2 id="slotName"></h2>
+        <div class="seg" id="views" role="group" aria-label="How to show the mouse"><button data-view="3d">3D</button><button data-view="picture">2D</button></div></div>
+      <div id="mouse"></div>
+      <div class="deck">
+        <div class="panel" id="profiles" role="group" aria-label="Select profile"></div>
+        <div class="deckside">
+          <div id="layers" role="group" aria-label="Which set of buttons"><button data-layer="normal">Normal</button><i aria-hidden="true"></i><button data-layer="shift">G-Shift</button><span id="layerHint"></span></div>
+          <div class="turn" id="turn"><button data-turn="thumb">Thumb side</button><button data-turn="top">Top</button><button data-turn="ring">Ring-finger side</button><button data-turn="under">Underneath</button><span>or drag to turn</span></div>
+        </div>
+      </div>
+      <p id="tip" hidden></p>
+    </section>
+    <div class="side">
+      <section class="panel" id="inspect" data-tab="buttons" aria-live="polite"></section>
+      <section class="panel" id="pointer" data-tab="pointer" hidden><h2>Pointer Settings</h2><h3>DPI Sensitivity Levels</h3><div id="dpi"></div><h3>Report Rate</h3><p class="hint">How often the mouse reports to the computer, per second</p><div id="rate" role="group" aria-label="Report rate"></div></section>
+      <section class="panel" id="lighting" data-tab="lighting" hidden><h2>Lighting Settings</h2><div id="light"></div></section>
+    </div>
+  </div>
+</main>
+<footer id="bar" hidden>
+  <div id="saveBar" hidden><i></i></div>
+  <p id="status" role="status"></p>
+  <nav id="tabs" aria-label="Settings">
+    <button data-tab="buttons"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="7" width="14" height="20" rx="7"/><path d="M16 7v7M9 14h14"/><path class="hi" d="M2 10h5M5 7l3 3-3 3M30 10h-5M27 7l-3 3 3 3"/></svg><span>Buttons</span></button>
+    <button data-tab="pointer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4l15 13-7 .8 4 8-3.6 1.8-4-8L8 24z"/><path class="hi" d="M24 6h5M26.500 3.500v5"/></svg><span>Pointer</span></button>
+    <button data-tab="lighting"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5a8 8 0 0 0-5 14c1.500 1.300 2 2.500 2 4h6c0-1.500.5-2.700 2-4a8 8 0 0 0-5-14zM13 26.500h6"/><path class="hi" d="M3 13h3M26 13h3M6 4l2 2M26 4l-2 2"/></svg><span>Lighting</span></button>
+  </nav>
+  <div class="tools" id="tools" hidden>
+    <button id="backup">Download backup</button>
+    <button id="restore">Load backup</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div class="tools"><button id="discard">Discard changes</button><button class="primary" id="save">Save to mouse</button></div>
+</footer>
+
+<dialog id="first"><h2>Back up before the first save</h2>
+  <p id="firstRisk" hidden></p>
+  <p>This downloads the mouse’s current settings, then saves your changes. Keep the file: Load backup can restore it.</p>
+  <p>Saving takes several seconds per profile. Leave the mouse plugged in, keep still, and close Piper and other mouse software.</p>
+  <div class="row"><button class="primary" id="firstGo">Download backup and save</button><button id="firstNo">Cancel</button></div></dialog>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
