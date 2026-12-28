@@ -47,3 +47,8 @@ For the G600, other projects found that a request sent while the G600 is saving 
 Don't run Piper or other mouse software at the same time. Use at your own risk; not affiliated with Logitech.
 
 The profile layouts come from [libratbag](https://github.com/libratbag/libratbag) (MIT) and recordings posted in its issues, with facts checked against [hidpp](https://github.com/cvuchener/hidpp), [RatSlap](https://github.com/krayon/ratslap) and [Solaar](https://github.com/pwr-Solaar/Solaar). Save-timing findings come from [device-hub](https://github.com/ka2iba/device-hub) and [OpenLogi](https://github.com/AprilNEA/OpenLogi/pull/2605).
+
+## Licence
+Copyright © 2026 voetre. Licensed under the [GNU General Public License, version 3](LICENSE) (GPL-3.0-only): you can use, change and share it, but versions you share must be open source under the same licence. It comes with no warranty.
+
+Included or built on, under the MIT licence: Three.js ([notice](vendor/three-LICENSE.txt)) and libratbag ([notice](vendor/libratbag-LICENSE.txt)).

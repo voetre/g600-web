@@ -1,1 +1,1 @@
-{"name":"g600-web","private":true,"type":"module","scripts":{"test":"node --test tests/","start":"python3 -m http.server 8600 --bind 127.0.0.1"}}
+{"name":"g600-web","private":true,"license":"GPL-3.0-only","type":"module","scripts":{"test":"node --test tests/","start":"python3 -m http.server 8600 --bind 127.0.0.1"}}
