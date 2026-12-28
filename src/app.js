@@ -203,7 +203,7 @@ $('layers').querySelector('i').onclick = () => { layer = layer === 'shift' ? 'no
 /** The bar follows the real steps. Waiting for the mouse to settle is a known time, so the bar moves steadily through it. */
 const loader = {
   show(title) { $('loadTitle').textContent = title; $('loadList').replaceChildren(...['Open', 'Wait'].map(t => el('li', {}, t))); $('start').hidden = true; $('load').hidden = false; $('loadSlow').hidden = true; this.to(0); clearTimeout(this.slow); this.slow = setTimeout(() => { $('loadSlow').hidden = false; }, 8000); },
-  to(part, ms = 180) { const i = $('loadBar').firstElementChild; i.style.transitionDuration = `${part ? ms : 0}ms`; i.offsetWidth; i.style.width = `${part * 100}%`; $('loadBar').setAttribute('aria-valuenow', Math.round(part * 100)); },
+  to(part, ms = 180) { const i = $('loadBar').firstElementChild; i.style.transitionDuration = `${part ? ms : 0}ms`; i.offsetWidth; i.style.width = `${part * 100}%`; if (!part) i.offsetWidth; /* empty it now, or the next step slides back from the last load */ $('loadBar').setAttribute('aria-valuenow', Math.round(part * 100)); },
   mark(n) { [...$('loadList').children].forEach((li, i) => { li.className = i < n ? 'done' : i === n ? 'now' : ''; }); },
   step(name, value, count = dev.profiles) {
     if (name === 'profile') while ($('loadList').children.length < 2 + count) $('loadList').append(el('li', {}, `Profile ${$('loadList').children.length - 1}`));
