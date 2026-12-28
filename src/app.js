@@ -1,5 +1,5 @@
 import { MODIFIERS, KEYS, KEY_BY_CODE, MOD_BY_CODE, describe, hex, toHex } from './protocol.js';
-import { DEVICES, FILTERS, deviceFor, saveBackup, loadBackup } from './devices/index.js';
+import { DEVICES, FILTERS, udevCommand, deviceFor, saveBackup, loadBackup } from './devices/index.js';
 import { createPicture } from './picture-view.js';
 
 const $ = id => document.getElementById(id);
@@ -274,7 +274,9 @@ $('connect').onclick = async () => {
 const picture = model => { for (const id of ['startPic', 'loadPic']) $(id).src = `img/${model}-home.webp`; };
 $('pick').replaceChildren(...DEVICES.map(d => el('option', { value: d.id }, d.name))); $('pick').onchange = () => picture(DEVICES.find(d => d.id === $('pick').value).model);
 $('demo').onclick = () => { const d = DEVICES.find(d => d.id === $('pick').value); notice(''); attach(d.simulate(), true, d); };
-const products = [...new Set(FILTERS.map(f => f.productId.toString(16).padStart(4, '0')))]; $('udev').textContent = `echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="${products.join('|')}", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-logitech-g.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw`;
+$('udev').textContent = udevCommand();
+if (location.hash === '#linux') $('linux').open = true; addEventListener('hashchange', () => { if (location.hash === '#linux') $('linux').open = true; });
+{ const id = new URLSearchParams(location.search).get('mouse'); if (DEVICES.some(d => d.id === id)) { $('pick').value = id; $('pick').onchange(); } } // the mouse pages link here with ?mouse=
 $('copyUdev').onclick = async () => {
   try { await navigator.clipboard.writeText($('udev').textContent); $('copied').textContent = 'Copied'; }
   catch { getSelection().selectAllChildren($('udev')); $('copied').textContent = 'Couldn’t copy it for you. It’s selected, so press Ctrl+C.'; }

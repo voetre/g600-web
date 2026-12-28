@@ -91,3 +91,13 @@ dialog{background:#060a0a;color:var(--text);border:1px solid #2c3b3b;border-radi
 @media(max-width:600px){header{flex-wrap:wrap;align-items:center;gap:8px 14px}#conn{flex-basis:100%;margin:0;text-align:left}#change{padding:9px 12px;font-size:14px}}
 .zone polygon.tilt.tilt{fill:#56626a;fill-opacity:1;stroke:#8d9ba3;stroke-width:2}.zone:hover polygon.tilt.tilt{fill:#66747d}.zone[aria-pressed=true] polygon.tilt.tilt{fill:#0a7470}.arrow{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #udev{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;margin:10px 0}details .row{align-items:center;gap:12px}.intro details .row{margin:0}.intro details .row button{padding:8px 16px}#copied{color:var(--glow)}
+/* text pages, and the text under the start page */
+#start[hidden]~#info{display:none}
+.doc{width:100%;max-width:1320px;margin-inline:auto;padding:10px 26px 60px;line-height:1.6;font-size:15px}.doc h2{font-size:20px;margin:38px 0 12px}.doc h3{font-size:15px;margin:20px 0 4px}.doc p,.doc>ul,.doc>ol{max-width:76ch}.doc p{margin:0 0 12px}.doc>p,.doc li{color:#cbd3d3}
+#info{border-top:1px solid #1d2b2b}.doc .mice{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.mice a{display:block;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:var(--text);text-decoration:none}.mice a:hover{border-color:var(--glow)}
+.home{font-size:17px;color:var(--text);text-decoration:none}.home b{display:block;font-size:29px;line-height:1.1;font-weight:400;color:#1fb3a9}
+.doc .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center}.doc .top h1{font-size:30px;line-height:1.2;color:var(--text);margin-bottom:16px;text-wrap:balance}.doc .top img{width:100%;height:auto;filter:brightness(1.35) drop-shadow(0 0 9px #22cfc766)}
+.btn.go{background:linear-gradient(#17b9b2,#0b7f7b 60%,#086a67);color:#fff;margin:6px 0 16px}.status{border-left:4px solid var(--warn);padding:6px 12px;background:#0a0f0f}.status.good{border-left-color:#58c27d}
+.doc table{border-collapse:collapse;margin-bottom:14px;display:block;overflow-x:auto}.doc th,.doc td{text-align:left;padding:8px 22px 8px 0;border-bottom:1px solid #223030;vertical-align:top}.doc tbody th{font-weight:400;color:var(--dim)}
+.names{columns:4 180px;padding-left:20px}.cmd{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;max-width:900px}
+@media(max-width:800px){.doc .top{grid-template-columns:minmax(0,1fr)}.doc .top img{max-width:420px;order:-1}.doc{padding-inline:12px}}

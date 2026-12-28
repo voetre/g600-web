@@ -24,6 +24,8 @@ Not supported: G602 (wireless only), G100s, G400 and G400s (no documented way to
 
 To add a mouse, see [docs/DEVICES.md](docs/DEVICES.md).
 
+The page for each mouse (such as `g600/`), the mouse list on the start page, `sitemap.xml` and `robots.txt` are generated from the app's data. After changing a mouse, run `node tools/pages.mjs`.
+
 ## The two views
 - **3D** (`src/model3d.js`): simple, boxy models in flat colours, written as short lists of points in `src/models/` (the G600's is in `src/shape.js`) and drawn with [Three.js](https://threejs.org) (MIT, bundled in `vendor/three.js`), loaded only when used.
 - **2D** (`src/picture-view.js`): still images with click zones, for slower computers, keyboards and screen readers. It takes over if 3D isn't available.

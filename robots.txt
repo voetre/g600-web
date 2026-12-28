@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://logi.voetre.com/sitemap.xml

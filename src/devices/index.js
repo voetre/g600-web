@@ -24,3 +24,6 @@ export function loadBackup(device, text, current) {
   if (out.some((p, i) => p.slot !== current[i].slot)) throw new Error('The profiles in that backup are out of order');
   return out;
 }
+
+/** One line for a Linux terminal that lets the person at the computer reach these mice. */
+export const udevCommand = () => `echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="${[...new Set(FILTERS.map(f => f.productId.toString(16).padStart(4, '0')))].join('|')}", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-logitech-g.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw`;

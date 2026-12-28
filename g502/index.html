@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Remap the Logitech G502 and save it to the mouse: buttons, G-Shift, DPI, polling rate and lighting. Free, runs in Chrome or Edge, works on Linux, no G HUB needed.">
+<title>Logitech G502: change buttons and DPI in your browser, Linux too</title>
+<link rel="canonical" href="https://logi.voetre.com/g502/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Logitech G Onboard Editor">
+<meta property="og:title" content="Logitech G502: change buttons and DPI in your browser, Linux too"><meta property="og:description" content="Remap the Logitech G502 and save it to the mouse: buttons, G-Shift, DPI, polling rate and lighting. Free, runs in Chrome or Edge, works on Linux, no G HUB needed.">
+<meta property="og:url" content="https://logi.voetre.com/g502/"><meta property="og:image" content="https://logi.voetre.com/img/share-g502.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="home" href="../">Logitech G <b>Onboard Editor</b></a></header>
+<main class="doc">
+  <div class="top">
+    <div>
+      <h1>Change Logitech G502 buttons, DPI and profiles in your browser</h1>
+      <p>This covers the wired G502 Proteus Core and G502 Proteus Spectrum. Both have a tilting wheel, two DPI buttons by the left click and a thumb rest button that is handy as a DPI shift or G-Shift. The later G502 Hero and G502 Lightspeed are different mice inside and aren’t supported.</p>
+      <p>This free page edits the profiles stored inside the mouse. There’s nothing to install and no G HUB or account needed. Once saved, your settings work on any computer you plug the mouse into.</p>
+      <div class="row"><a class="btn go" href="../?mouse=g502">Open the editor</a></div>
+      <p class="status"><b>Experimental:</b> support for these mice was built from public documentation and tested on a simulator, not on a real one yet. Download a backup before your first save.</p>
+    </div>
+    <img src="../img/g502-home.webp" width="1100" height="760" alt="Simple 3D drawing of the G502">
+  </div>
+  <h2>What you can change</h2>
+  <table><thead><tr><th scope="col">Setting</th><th scope="col">G502 Proteus Core</th><th scope="col">G502 Proteus Spectrum</th></tr></thead><tbody><tr><th scope="row">Buttons you can set</th><td>11</td><td>11</td></tr><tr><th scope="row">Profiles stored</th><td>3</td><td>3</td></tr><tr><th scope="row">G-Shift layer</th><td>Yes</td><td>Yes</td></tr><tr><th scope="row">DPI</th><td>50 to 12,000, up to 5 levels</td><td>50 to 12,000, up to 5 levels</td></tr><tr><th scope="row">Polling rate</th><td>125, 250, 500 and 1,000 Hz</td><td>125, 250, 500 and 1,000 Hz</td></tr><tr><th scope="row">Lighting you can change</th><td>None</td><td>Logo and DPI lights</td></tr></tbody></table>
+  <p>A button can be a key with Ctrl, Shift, Alt or Super held, a mouse click, a DPI or profile change, or nothing at all.</p>
+  <h2>G502 button names</h2>
+  <ul class="names"><li>G1: left click</li><li>G2: right click</li><li>G3: wheel click</li><li>G4: back button</li><li>G5: forward button</li><li>G6: thumb rest button</li><li>G7: DPI down button</li><li>G8: DPI up button</li><li>G9: button behind the wheel</li><li>G10: wheel tilt right</li><li>G11: wheel tilt left</li></ul>
+  <h2>How to set it up</h2>
+  <ol>
+    <li>Plug the mouse in with its USB cable and close other mouse software, such as G HUB or Piper.</li>
+    <li>Open <a href="../?mouse=g502">the editor</a> in Chrome, Edge or another Chromium browser on a computer, and choose Connect mouse.</li>
+    <li>Click a button on the picture, choose what it does, then choose Save to mouse.</li>
+  </ol>
+  <p>No mouse to hand? The editor can also show a pretend G502 Proteus Core to try.</p>
+  <h2>Using the G502 on Linux</h2>
+  <p>If the browser can’t open the mouse, Linux needs to give it permission. Paste this into a terminal, then unplug the mouse and plug it back in:</p>
+  <pre class="cmd" tabindex="0">echo 'SUBSYSTEM==&quot;hidraw&quot;, ATTRS{idVendor}==&quot;046d&quot;, ATTRS{idProduct}==&quot;c24a|c246|c07f|c080|c07e|c083|c082|c07d|c332|c087|c081|c086|c085|c084|c048|c066|c249|c068|c24e|c06b|c07c&quot;, TAG+=&quot;uaccess&quot;' | sudo tee /etc/udev/rules.d/70-logitech-g.rules &amp;&amp; sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger --subsystem-match=hidraw</pre>
+  <p>It asks for your password because it adds one system file, <code>/etc/udev/rules.d/70-logitech-g.rules</code>. Delete that file to undo it.</p>
+  <h2>Good to know</h2>
+  <ul><li>It has to be plugged in with its USB cable.</li><li>Macros made in Logitech’s software are kept but can’t be edited here.</li><li>A profile that was never set up in Logitech’s software is shown but can’t be changed.</li><li>G502 Proteus Core: its lights can’t be changed here.</li></ul>
+  <h2>Other mice</h2>
+  <ul class="mice"><li><a href="../g600/">Logitech G600</a></li><li><a href="../g203/">Logitech G203 / G102</a></li><li><a href="../g-pro/">Logitech G Pro (wired)</a></li><li><a href="../g403/">Logitech G403 and G703</a></li><li><a href="../g303/">Logitech G303 and G302</a></li><li><a href="../g402/">Logitech G402</a></li><li><a href="../g900/">Logitech G900 and G903</a></li><li><a href="../g700/">Logitech G700 and G700s</a></li><li><a href="../g500/">Logitech G500 and G500s</a></li><li><a href="../g9/">Logitech G9 and G9x</a></li><li><a href="../g300/">Logitech G300 and G300s</a></li></ul>
+  <p class="hint">Free and <a href="https://github.com/voetre/g600-web">open source</a>. Not affiliated with Logitech.</p>
+</main>
+</body>
+</html>
