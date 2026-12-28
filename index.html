@@ -51,9 +51,11 @@
   <div class="row" id="connectRow"><button class="primary" id="connect">Connect mouse</button></div>
   <div class="row try"><label for="pick" id="pickLabel">Or try it with a pretend mouse:</label><select id="pick"></select><button id="demo">Try it</button></div>
   <details><summary>Mouse not listed, or it won’t open on Linux?</summary>
-    <p>Close Piper and other mouse software first. Linux also needs permission to reach the mouse. Create <code>/etc/udev/rules.d/70-logitech-g.rules</code> containing:</p>
-    <pre id="udev"></pre>
-    <p>Then unplug the mouse and plug it back in.</p></details>
+    <p>Close Piper and other mouse software first. Linux also needs permission to reach the mouse. To give it, paste this into a terminal:</p>
+    <pre id="udev" tabindex="0" aria-label="Command that lets your browser reach the mouse"></pre>
+    <div class="row"><button id="copyUdev">Copy command</button><span id="copied" role="status"></span></div>
+    <p>Then unplug the mouse, plug it back in and try again.</p>
+    <p class="hint">It asks for your password, because it adds one system file: <code>/etc/udev/rules.d/70-logitech-g.rules</code>. That lets whoever is logged in at this computer reach the Logitech mice this page supports. To undo it, delete that file.</p></details>
   </div>
 </main>
 

@@ -274,7 +274,11 @@ $('connect').onclick = async () => {
 const picture = model => { for (const id of ['startPic', 'loadPic']) $(id).src = `img/${model}-home.webp`; };
 $('pick').replaceChildren(...DEVICES.map(d => el('option', { value: d.id }, d.name))); $('pick').onchange = () => picture(DEVICES.find(d => d.id === $('pick').value).model);
 $('demo').onclick = () => { const d = DEVICES.find(d => d.id === $('pick').value); notice(''); attach(d.simulate(), true, d); };
-const products = [...new Set(FILTERS.map(f => f.productId.toString(16).padStart(4, '0')))]; $('udev').textContent = `SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="${products.join('|')}", TAG+="uaccess"`;
+const products = [...new Set(FILTERS.map(f => f.productId.toString(16).padStart(4, '0')))]; $('udev').textContent = `echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="${products.join('|')}", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-logitech-g.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw`;
+$('copyUdev').onclick = async () => {
+  try { await navigator.clipboard.writeText($('udev').textContent); $('copied').textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('udev')); $('copied').textContent = 'Couldn’t copy it for you. It’s selected, so press Ctrl+C.'; }
+};
 if (navigator.hid) {
   navigator.hid.addEventListener('disconnect', e => { if (mouse && !demo && e.device === mouse.hid) { const w = store.get(mine('written')); if (w) store.set(mine('written'), { ...w, replugged: true }); detach(); } });
   navigator.hid.addEventListener('connect', e => { if (deviceFor(e.device)) attach(e.device); });

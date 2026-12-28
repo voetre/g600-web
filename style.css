@@ -90,3 +90,4 @@ dialog{background:#060a0a;color:var(--text);border:1px solid #2c3b3b;border-radi
 .btn{display:inline-block;background:var(--warn);color:#1d1303;font-weight:700;text-decoration:none;border-radius:3px;padding:11px 20px}.btn:hover{filter:brightness(1.12)}
 @media(max-width:600px){header{flex-wrap:wrap;align-items:center;gap:8px 14px}#conn{flex-basis:100%;margin:0;text-align:left}#change{padding:9px 12px;font-size:14px}}
 .zone polygon.tilt.tilt{fill:#56626a;fill-opacity:1;stroke:#8d9ba3;stroke-width:2}.zone:hover polygon.tilt.tilt{fill:#66747d}.zone[aria-pressed=true] polygon.tilt.tilt{fill:#0a7470}.arrow{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#udev{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;margin:10px 0}details .row{align-items:center;gap:12px}.intro details .row{margin:0}.intro details .row button{padding:8px 16px}#copied{color:var(--glow)}

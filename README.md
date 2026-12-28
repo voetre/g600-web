@@ -32,7 +32,7 @@ The images are rendered from the 3D models, so no Logitech artwork is used. Afte
 To rebuild the bundle: `npm i three@0.188.0 esbuild`, then `npx esbuild tools/three-entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=vendor/three.js`.
 
 ## Linux permission
-Create `/etc/udev/rules.d/70-logitech-g.rules` with the line shown on the page under "Mouse not listed, or it won't open on Linux?", then replug the mouse
+Run the command shown on the page under "Mouse not listed, or it won't open on Linux?", then replug the mouse. It creates `/etc/udev/rules.d/70-logitech-g.rules`; delete that file to undo it.
 
 ## How it avoids corrupting profiles
 For every mouse, the page does one thing at a time, checks that the mouse still holds what was read, writes only the changed profile, reads it back, and stops at the first mismatch. If a save is cut off, reconnecting in the same browser lets it put the profile right (all but the G300, G300s and G600, which can be restored from a backup).
