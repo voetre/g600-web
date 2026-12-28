@@ -85,7 +85,7 @@ function renderBar() {
   const d = dirtySlots(), blocked = d.some(i => edits[i].problems().length);
   if (!busy) status(d.length ? `Unsaved changes in profile ${d.map(i => i + 1).join(', ')}` : 'Everything here matches the mouse');
   $('save').disabled = busy || !d.length || blocked; $('discard').disabled = busy || !d.length;
-  $('saveBar').hidden = !busy; $('editor').inert = busy; $('tools').inert = busy;
+  $('saveBar').hidden = !busy; $('editor').inert = busy; $('tools').inert = busy; $('change').disabled = busy;
 }
 const setBtn = v => change(() => cur().setButton(layer, at(sel), v));
 
@@ -225,16 +225,23 @@ async function attach(hid, isDemo = false, device = deviceFor(hid)) {
     if (!demo && !store.get(mine('original'))) store.set(mine('original'), saveBackup(dev, onMouse));
     if (r.status.mode === 'host') notice('Other software is controlling this mouse right now, so it isn’t using its stored profiles. Saving from here switches it back to them.');
     $('conn').textContent = demo ? `Simulated ${dev.name}. Nothing real is changed.` : `${dev.name} connected`;
-    loader.hide(); for (const id of ['editor', 'bar', 'tools']) $(id).hidden = false;
+    loader.hide(); for (const id of ['editor', 'bar', 'tools', 'change']) $(id).hidden = false;
     render(); if (!demo) checkAfterReplug();
   } catch (e) {
     await m.close().catch(() => {}); loader.hide(); $('start').hidden = false; $('conn').textContent = 'Not connected';
     notice(`Couldn’t read the mouse: ${e.message}. Close other mouse software, then try again. On Linux, check the permission steps below.`);
   } finally { connecting = false; $('connect').disabled = !navigator.hid; $('demo').disabled = false; }
 }
+/** Back to the start page, whatever the reason. */
+function toStart() {
+  stopCapture?.(); mouse = null; busy = false; view?.dispose(); view = viewKind = loading = null; $('leave').close(); $('first').close();
+  $('start').hidden = false; for (const id of ['editor', 'bar', 'tools', 'change']) $(id).hidden = true; $('deviceName').textContent = 'Logitech G'; $('conn').textContent = 'Not connected'; $('pick').value = dev.id;
+}
+async function changeMouse() { if (!mouse || busy) return; const m = mouse; toStart(); notice(''); $('connect').disabled = $('demo').disabled = true; await m.close().catch(() => {}); $('connect').disabled = !navigator.hid; $('demo').disabled = false; (navigator.hid ? $('connect') : $('pick')).focus(); }
+$('change').onclick = () => { if (dirtySlots().length) $('leave').showModal(); else changeMouse(); };
+$('leaveNo').onclick = () => $('leave').close(); $('leaveGo').onclick = changeMouse;
 function detach() {
-  stopCapture?.(); if (!mouse) return; $('deviceName').textContent = 'Logitech G'; const lost = dirtySlots().length && !busy, cut = busy && !demo;
-  mouse = null; busy = false; view?.dispose(); view = viewKind = loading = null; $('start').hidden = false; for (const id of ['editor', 'bar', 'tools']) $(id).hidden = true; $('conn').textContent = 'Not connected';
+  if (!mouse) return; const lost = dirtySlots().length && !busy, cut = busy && !demo; toStart();
   notice(cut ? 'The mouse was unplugged while saving. Plug it back in and connect again in this same browser, so the page can check the profile and repair it if needed.' : lost ? 'The mouse was unplugged. Unsaved changes were dropped.' : 'The mouse was unplugged. Plug it back in to continue.');
 }
 async function repair(profile) {

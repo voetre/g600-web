@@ -12,7 +12,7 @@
 <body>
 <header>
   <h1><span id="deviceName">Logitech G</span> Onboard Editor</h1>
-  <p id="conn" role="status">Not connected</p>
+  <div class="link"><p id="conn" role="status">Not connected</p><button id="change" hidden>Change mouse</button></div>
 </header>
 <div id="notice" role="alert" hidden><p></p><button id="noticeAct" hidden></button><button id="noticeX">Dismiss</button></div>
 
@@ -97,6 +97,9 @@
   <p>This downloads the mouse’s current settings, then saves your changes. Keep the file: Load backup can restore it.</p>
   <p>Saving takes several seconds per profile. Leave the mouse plugged in, keep still, and close Piper and other mouse software.</p>
   <div class="row"><button class="primary" id="firstGo">Download backup and save</button><button id="firstNo">Cancel</button></div></dialog>
+<dialog id="leave"><h2>Leave without saving?</h2>
+  <p>Your unsaved changes will be lost. The mouse keeps what was last saved to it.</p>
+  <div class="row"><button class="primary" id="leaveNo">Keep editing</button><button id="leaveGo">Discard and change mouse</button></div></dialog>
 <script type="module" src="src/app.js"></script>
 </body>
 </html>
