@@ -11,8 +11,9 @@
 </head>
 <body>
 <header>
+  <button id="change" hidden><span aria-hidden="true">←</span> Change mouse</button>
   <h1><span id="deviceName">Logitech G</span> Onboard Editor</h1>
-  <div class="link"><p id="conn" role="status">Not connected</p><button id="change" hidden><span aria-hidden="true">←</span> Change mouse</button></div>
+  <p id="conn" role="status">Not connected</p>
 </header>
 <div id="notice" role="alert" hidden><p></p><button id="noticeAct" hidden></button><button id="noticeX">Dismiss</button></div>
 
@@ -30,21 +31,25 @@
 <main id="start">
   <img id="startPic" src="img/g600-home.webp" alt="" width="1100" height="760">
   <div class="intro">
+  <div id="cant" class="cant" hidden>
+    <h2><span aria-hidden="true">!</span> Can’t connect to your mouse</h2>
+    <p id="unsupported" hidden><strong>This browser can’t talk to USB mice.</strong> Open this page in Chrome, Edge or another Chromium browser on a computer.</p>
+    <div id="firefox" hidden>
+      <p><strong>Firefox can’t reach USB mice by itself, and the WebHID add-on wasn’t found.</strong></p>
+      <p><strong>Easiest fix:</strong> open this page in Chrome, Edge or another Chromium browser.</p>
+      <p><strong>To stay in Firefox,</strong> you need a third-party add-on and its helper program:</p>
+      <ol>
+        <li>Install the add-on. It asks for access to every site you visit.</li>
+        <li>Install its helper program by following the <a href="https://github.com/OpenPolyfill/WebHID/blob/main/docs/INSTALLATION.md" target="_blank" rel="noopener noreferrer">setup steps for your system</a>.</li>
+        <li>Reload this page and choose Connect mouse. If Firefox asks about devices on your local network, allow it.</li>
+      </ol>
+      <div class="row"><a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/webhid/" target="_blank" rel="noopener noreferrer">Get the WebHID add-on</a><button id="reload">Reload page</button></div>
+    </div>
+  </div>
   <h2>Program your Logitech G mouse from your browser</h2>
   <p>Changes are stored in the mouse itself, so they work on any computer. Nothing is sent over the internet.</p>
-  <div class="row"><button class="primary" id="connect">Connect mouse</button></div>
-  <div class="row try"><label for="pick">Or try it with a pretend mouse:</label><select id="pick"></select><button id="demo">Try it</button></div>
-  <p id="unsupported" hidden>This browser can’t talk to USB mice. Open this page in Chrome, Edge, Firefox or another Chromium browser on a computer.</p>
-  <div id="firefox" hidden>
-    <h3>Firefox needs an add-on and a helper program</h3>
-    <p>Firefox can’t reach USB mice by itself. A third-party project adds this. If you’d rather not install anything, use Chrome, Edge or another Chromium browser.</p>
-    <ol>
-      <li>Install the <a href="https://addons.mozilla.org/en-US/firefox/addon/webhid/" target="_blank" rel="noopener noreferrer">WebHID add-on</a>. It asks for access to every site you visit.</li>
-      <li>Install its helper program by following the <a href="https://github.com/OpenPolyfill/WebHID/blob/main/docs/INSTALLATION.md" target="_blank" rel="noopener noreferrer">setup steps for your system</a>.</li>
-      <li>Reload this page and choose Connect mouse. If Firefox asks about devices on your local network, allow it.</li>
-    </ol>
-    <button id="reload">Reload page</button>
-  </div>
+  <div class="row" id="connectRow"><button class="primary" id="connect">Connect mouse</button></div>
+  <div class="row try"><label for="pick" id="pickLabel">Or try it with a pretend mouse:</label><select id="pick"></select><button id="demo">Try it</button></div>
   <details><summary>Mouse not listed, or it won’t open on Linux?</summary>
     <p>Close Piper and other mouse software first. Linux also needs permission to reach the mouse. Create <code>/etc/udev/rules.d/70-logitech-g.rules</code> containing:</p>
     <pre id="udev"></pre>

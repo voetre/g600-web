@@ -20,7 +20,7 @@ export function createPicture(host, { model, zones: ZONES, buttons: all, onSelec
       const i = all.findIndex(b => b.zone === zone), g = S('g', { class: 'zone', tabindex: 0, role: 'button' }), title = S('title'); g.append(title);
       const pick = () => onSelect(i); g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       const [x, y] = middle(pts), points = pts.map(p => p.join()).join(' '), shape = S('polygon', { points }), edge = S('polygon', { class: 'edge', points }), id = S('text', { class: 'id' }), lines = S('g', { class: 'does' }), dot = S('circle', { class: 'dot', r: 6 });
-      let at;
+      const tilt = name === 'top' && /tilt (left|right)/.exec(all[i].name)?.[1]; let at;
       if (pad) { if ([8, 10, 17, 19].includes(i)) at = { x: x + (i < 12 ? 9 : -9), y: y + (i % 3 === 2 ? -3 : 6), w: 84 }; else at = { x, y, w: 92 }; dot.setAttribute('cx', x + 36); dot.setAttribute('cy', y - 28); }
       else if (name === 'side') { // a row of labels underneath
         const tx = W / 2 + (order.indexOf(zone) - (order.length - 1) / 2) * 184, ty = H - 46;
@@ -28,7 +28,11 @@ export function createPicture(host, { model, zones: ZONES, buttons: all, onSelec
         at = { x: tx, y: ty, w: 156 }; dot.setAttribute('cx', tx + 72); dot.setAttribute('cy', ty - 20);
       } else {
         const lft = own.left.includes(zone), list = lft ? own.left : own.right, row = own.rows(list.length)[list.indexOf(zone)], ex = lft ? 178 : W - 178;
-        g.append(S('rect', { class: 'tag', x: lft ? 8 : W - 180, y: row - 34, width: 172, height: 68, rx: 8 }), S('polyline', { class: 'lead', points: `${ex},${row} ${lft ? ex + 24 : ex - 24},${row} ${x},${y}` }), S('circle', { class: 'pin', cx: x, cy: y, r: 4 }));
+        g.append(S('rect', { class: 'tag', x: lft ? 8 : W - 180, y: row - 34, width: 172, height: 68, rx: 8 }), S('polyline', { class: 'lead', points: `${ex},${row} ${lft ? ex + 24 : ex - 24},${row} ${tilt ? (lft ? Math.min : Math.max)(...pts.map(p => p[0])) : x},${y}` }));
+        if (tilt) { // the wheel's left and right clicks have nothing to see on the mouse itself, so draw them as buttons
+          const s = tilt === 'left' ? 1 : -1, h = Math.min(...[0, 1].map(k => Math.max(...pts.map(p => p[k])) - Math.min(...pts.map(p => p[k])))) * .24;
+          g.append(S('polygon', { class: 'tilt', points }), S('polyline', { class: 'arrow', points: `${x + s * h * .6},${y - h * 1.2} ${x - s * h * .6},${y} ${x + s * h * .6},${y + h * 1.2}` }));
+        } else g.append(S('circle', { class: 'pin', cx: x, cy: y, r: 4 }));
         at = { x: lft ? 94 : W - 94, y: row, w: 156 }; dot.setAttribute('cx', lft ? 166 : W - 22); dot.setAttribute('cy', row - 20);
       }
       g.append(shape, edge, id, lines, dot); svg.append(g); items[i] = { g, title, id, lines, at, side: pad };

@@ -213,9 +213,12 @@ const loader = {
   async finish(profiles) { profiles.forEach((p, i) => $('loadList').children[2 + i]?.style.setProperty('--c', visible(colorOf(p)))); this.mark(2 + profiles.length); this.to(1); $('loadStep').textContent = 'Done'; await new Promise(r => setTimeout(r, 450)); },
   hide() { clearTimeout(this.slow); $('load').hidden = true; },
 };
+const firefox = /Firefox\//.test(navigator.userAgent) && !/Android|Mobile/.test(navigator.userAgent);
+function conn(text, bad = false) { $('conn').textContent = text; $('conn').classList.toggle('bad', bad); }
+const idle = () => navigator.hid ? conn('Not connected') : conn('Can’t connect to a mouse in this browser', true);
 async function attach(hid, isDemo = false, device = deviceFor(hid)) {
   if (connecting || mouse || !device) return;
-  dev = device; picture(dev.model); connecting = true; $('conn').textContent = 'Reading the mouse…'; $('connect').disabled = $('demo').disabled = true; loader.show(isDemo ? `Loading a simulated ${dev.name}` : `Loading your ${dev.name}`);
+  dev = device; picture(dev.model); connecting = true; conn('Reading the mouse…'); $('connect').disabled = $('demo').disabled = true; loader.show(isDemo ? `Loading a simulated ${dev.name}` : `Loading your ${dev.name}`);
   const m = dev.driver(hid, isDemo ? { settle: 900, quiet: 300 } : {});
   try {
     const step = (...a) => loader.step(...a); await m.open(step); const r = await m.readAll(step); await loader.finish(r.profiles);
@@ -224,18 +227,18 @@ async function attach(hid, isDemo = false, device = deviceFor(hid)) {
     buildRing(edits.length); $('deviceName').textContent = dev.name; $('about').hidden = dev.tested && !dev.notes.length; $('aboutList').replaceChildren(...[...(dev.tested ? [] : [`Support for the ${dev.name} is experimental: it was built from public documentation and hasn’t been tried on a real one.`]), ...dev.notes].map(t => el('li', {}, t)));
     if (!demo && !store.get(mine('original'))) store.set(mine('original'), saveBackup(dev, onMouse));
     if (r.status.mode === 'host') notice('Other software is controlling this mouse right now, so it isn’t using its stored profiles. Saving from here switches it back to them.');
-    $('conn').textContent = demo ? `Simulated ${dev.name}. Nothing real is changed.` : `${dev.name} connected`;
+    conn(demo ? `Simulated ${dev.name}. ${navigator.hid ? 'Nothing real is changed.' : 'This browser can’t connect to a real one.'}` : `${dev.name} connected`);
     loader.hide(); for (const id of ['editor', 'bar', 'tools', 'change']) $(id).hidden = false;
     render(); if (!demo) checkAfterReplug();
   } catch (e) {
-    await m.close().catch(() => {}); loader.hide(); $('start').hidden = false; $('conn').textContent = 'Not connected';
+    await m.close().catch(() => {}); loader.hide(); $('start').hidden = false; idle();
     notice(`Couldn’t read the mouse: ${e.message}. Close other mouse software, then try again. On Linux, check the permission steps below.`);
   } finally { connecting = false; $('connect').disabled = !navigator.hid; $('demo').disabled = false; }
 }
 /** Back to the start page, whatever the reason. */
 function toStart() {
   stopCapture?.(); mouse = null; busy = false; view?.dispose(); view = viewKind = loading = null; $('leave').close(); $('first').close();
-  $('start').hidden = false; for (const id of ['editor', 'bar', 'tools', 'change']) $(id).hidden = true; $('deviceName').textContent = 'Logitech G'; $('conn').textContent = 'Not connected'; $('pick').value = dev.id;
+  $('start').hidden = false; for (const id of ['editor', 'bar', 'tools', 'change']) $(id).hidden = true; $('deviceName').textContent = 'Logitech G'; idle(); $('pick').value = dev.id;
 }
 async function changeMouse() { if (!mouse || busy) return; const m = mouse; toStart(); notice(''); $('connect').disabled = $('demo').disabled = true; await m.close().catch(() => {}); $('connect').disabled = !navigator.hid; $('demo').disabled = false; (navigator.hid ? $('connect') : $('pick')).focus(); }
 $('change').onclick = () => { if (dirtySlots().length) $('leave').showModal(); else changeMouse(); };
@@ -265,7 +268,7 @@ function checkAfterReplug() {
 }
 $('connect').onclick = async () => {
   try { const d = (await navigator.hid.requestDevice({ filters: FILTERS })).find(deviceFor); if (d) { notice(''); await attach(d); } }
-  catch (e) { notice(`Couldn’t connect: ${e.message}`); }
+  catch (e) { notice(`Couldn’t connect: ${e.message}${firefox ? '. In Firefox, the WebHID add-on also needs its helper program installed and running.' : ''}`); }
 };
 /** The start and loading pages show the mouse in question. */
 const picture = model => { for (const id of ['startPic', 'loadPic']) $(id).src = `img/${model}-home.webp`; };
@@ -277,9 +280,8 @@ if (navigator.hid) {
   navigator.hid.addEventListener('connect', e => { if (deviceFor(e.device)) attach(e.device); });
   navigator.hid.getDevices().then(ds => { const d = ds.find(deviceFor); if (d) attach(d); });
 } else {
-  $('connect').disabled = true;
-  const firefox = /Firefox\//.test(navigator.userAgent) && !/Android|Mobile/.test(navigator.userAgent);
-  $(firefox ? 'firefox' : 'unsupported').hidden = false;
+  $('connect').disabled = true; $('connectRow').hidden = true; $('pickLabel').textContent = 'You can still try it with a pretend mouse:'; idle();
+  $('cant').hidden = $(firefox ? 'firefox' : 'unsupported').hidden = false;
 }
 $('reload').onclick = () => location.reload();
 
